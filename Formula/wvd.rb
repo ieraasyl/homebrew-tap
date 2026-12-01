@@ -8,23 +8,23 @@ class Wvd < Formula
     depends_on "mpv"
 
     on_arm do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-macos-arm64.tar.gz"
-      sha256 "652fa94a7c1d52df2768292ccbcccc8c6d6a4e061dadbb5a12df89cd4c22b596"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.1/wvd-macos-arm64.tar.gz"
+      sha256 "74f3fd020458c2bb6b3e552d90dd824d03d948f1c1e826877c127ae1eb95bb94"
     end
     on_intel do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-macos-x86_64.tar.gz"
-      sha256 "ed76c546432ab0216a588fefbef773d571d444ce7e1e667d5052a3910658a8fa"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.1/wvd-macos-x86_64.tar.gz"
+      sha256 "956f9a0013d234d517ff7d28a7cb46b6c5fd4895398f2b8000742e7e054fce9d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-linux-arm64.tar.gz"
-      sha256 "3a3427fe7b2c0c4377f098e78a66166c5eda0f6b4ef46b0bf7f455d9fd43a31b"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.1/wvd-linux-arm64.tar.gz"
+      sha256 "d73f59e1a7c65b9e9a7ae193af87acec8aeb2ccaf065e9b64808989211f2d133"
     end
     on_intel do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-linux-x86_64.tar.gz"
-      sha256 "c7b3a892236e6581083f2a6f6a76f09c2179ebd2ef19ba40080902ec5a7a8ea3"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.1/wvd-linux-x86_64.tar.gz"
+      sha256 "79d590110564e151f12d00c0999483c7694dc4a871f65fcb1702974bcbdfa019"
     end
   end
 

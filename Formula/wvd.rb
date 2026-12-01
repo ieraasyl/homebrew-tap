@@ -30,6 +30,7 @@ class Wvd < Formula
 
   def install
     bin.install "wvd"
+    generate_completions_from_executable(bin/"wvd", "completions")
   end
 
   def caveats
@@ -42,6 +43,7 @@ class Wvd < Formula
 
   test do
     assert_equal "wvd #{version}", shell_output("#{bin}/wvd --version").strip
+    assert_match "complete -c wvd", (fish_completion/"wvd.fish").read
     # Tests run inside testpath, so relative paths avoid quoting it.
     (testpath/"config.toml").write ""
     (testpath/"media").mkpath

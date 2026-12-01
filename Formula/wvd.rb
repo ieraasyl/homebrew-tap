@@ -8,23 +8,23 @@ class Wvd < Formula
     depends_on "mpv"
 
     on_arm do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.4.0/wvd-macos-arm64.tar.gz"
-      sha256 "bc1e01370bd54bdf7e168ec2525bd653d2f84eabedfef972b133c155d1212996"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-macos-arm64.tar.gz"
+      sha256 "652fa94a7c1d52df2768292ccbcccc8c6d6a4e061dadbb5a12df89cd4c22b596"
     end
     on_intel do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.4.0/wvd-macos-x86_64.tar.gz"
-      sha256 "34d27a802e86783d8a0666439dc78b0ca8be275275370f20c32d4e157aede0ac"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-macos-x86_64.tar.gz"
+      sha256 "ed76c546432ab0216a588fefbef773d571d444ce7e1e667d5052a3910658a8fa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.4.0/wvd-linux-arm64.tar.gz"
-      sha256 "29e9ef29d09817fe627d018543e783b8c1e125575951a57d2a975671d9ec874e"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-linux-arm64.tar.gz"
+      sha256 "3a3427fe7b2c0c4377f098e78a66166c5eda0f6b4ef46b0bf7f455d9fd43a31b"
     end
     on_intel do
-      url "https://github.com/ieraasyl/wvd/releases/download/v0.4.0/wvd-linux-x86_64.tar.gz"
-      sha256 "255caee9bd0554db3714a4ed19a3cb5d7c8c5a8a3a1bccc16c122222d71273e0"
+      url "https://github.com/ieraasyl/wvd/releases/download/v0.5.0/wvd-linux-x86_64.tar.gz"
+      sha256 "c7b3a892236e6581083f2a6f6a76f09c2179ebd2ef19ba40080902ec5a7a8ea3"
     end
   end
 
@@ -42,13 +42,11 @@ class Wvd < Formula
 
   test do
     assert_equal "wvd #{version}", shell_output("#{bin}/wvd --version").strip
+    # Tests run inside testpath, so relative paths avoid quoting it.
     (testpath/"config.toml").write ""
     (testpath/"media").mkpath
     touch testpath/"media/Show - 01.mkv"
-    output = shell_output(
-      "#{bin}/wvd --config #{testpath}/config.toml --data-dir #{testpath}/history " \
-      "--root #{testpath}/media list",
-    )
+    output = shell_output("#{bin}/wvd --config config.toml --data-dir history --root media list")
     assert_match "Episode 01  [Unwatched]", output
   end
 end
